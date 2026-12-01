@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+coverage/
+.env
+# XMLs reais de teste local (nunca publicar notas de verdade)
+privado/
+*.real.xml
