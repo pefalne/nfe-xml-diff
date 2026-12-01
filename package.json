@@ -1,0 +1,17 @@
+{
+  "name": "nfe-xml-diff",
+  "version": "1.0.0",
+  "description": "Abre e compara XML de NF-e/NFC-e (layout 4.00) 100% no navegador: resumo, conferência da chave, diferenças entre duas notas e exportação para CSV/JSON.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "exemplos": "node scripts/gerar-exemplos.mjs"
+  },
+  "keywords": ["nfe", "nfce", "xml", "diff", "sefaz", "nota-fiscal"],
+  "author": "Pedro Francisco Alves Neto",
+  "license": "MIT",
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.9.8"
+  }
+}
