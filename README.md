@@ -1,5 +1,7 @@
 # nfe-xml-diff
 
+[![CI](https://img.shields.io/github/actions/workflow/status/pefalne/nfe-xml-diff/ci.yml?branch=main&label=CI)](https://github.com/pefalne/nfe-xml-diff/actions/workflows/ci.yml) [![CodeQL](https://img.shields.io/github/actions/workflow/status/pefalne/nfe-xml-diff/codeql.yml?branch=main&label=CodeQL)](https://github.com/pefalne/nfe-xml-diff/actions/workflows/codeql.yml)
+
 Página estática que abre e compara XML de **NF-e e NFC-e** (modelos 55 e 65, layout 4.00) direto no navegador.
 Você arrasta o arquivo e vê a nota em português claro. Se quiser, solta duas versões e vê o que mudou entre elas.
 
