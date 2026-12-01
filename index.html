@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nfe-xml-diff · leia e compare XML de NF-e</title>
+  <meta name="description" content="Abra e compare XML de NF-e e NFC-e (layout 4.00) direto no navegador. Nada é enviado para servidor.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B57'/%3E%3Cpath d='M9 10h14M9 16h9M9 22h14' stroke='%23F5F2EA' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__marca">
+      <span class="topo__logo" aria-hidden="true">≡</span>
+      <span class="topo__nome">nfe-xml-diff</span>
+    </div>
+    <p class="selo-privacidade">
+      <span class="selo-privacidade__ponto" aria-hidden="true"></span>
+      100% no seu navegador. Nenhum arquivo é enviado.
+    </p>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <section class="abertura">
+      <h1>Leia e compare XML de NF-e sem mandar a nota para ninguém.</h1>
+      <p class="abertura__texto">
+        Abra o XML de uma NF-e ou NFC-e (modelos 55 e 65, layout 4.00) e veja a nota em português claro:
+        chave de acesso conferida, emitente, destinatário, impostos e itens. Ou compare duas versões
+        e veja o que mudou, entrou ou saiu.
+      </p>
+      <p id="aviso-carregamento" class="aviso aviso--erro">
+        Se esta mensagem não sumir, a página foi aberta direto do disco (file://) e o navegador bloqueou os scripts.
+        Rode um servidor local, por exemplo <code>python3 -m http.server</code>, e abra <code>http://localhost:8000</code>.
+      </p>
+    </section>
+
+    <div class="abas" role="tablist" aria-label="Modo">
+      <button class="abas__botao" role="tab" id="aba-abrir" aria-controls="painel-abrir" aria-selected="true">Abrir uma nota</button>
+      <button class="abas__botao" role="tab" id="aba-comparar" aria-controls="painel-comparar" aria-selected="false" tabindex="-1">Comparar duas notas</button>
+    </div>
+
+    <section id="painel-abrir" class="painel" role="tabpanel" aria-labelledby="aba-abrir">
+      <div class="entrada">
+        <label class="soltar" data-alvo="unica">
+          <input class="soltar__input" type="file" accept=".xml,text/xml,application/xml">
+          <span class="soltar__titulo">Arraste o XML aqui</span>
+          <span class="soltar__dica">ou clique para escolher o arquivo</span>
+          <span class="soltar__arquivo" aria-live="polite"></span>
+        </label>
+        <button class="botao botao--secundario" type="button" id="exemplo-abrir">Ver com exemplo</button>
+      </div>
+      <div class="erro" role="alert" id="erro-abrir"></div>
+      <div id="resultado-abrir"></div>
+    </section>
+
+    <section id="painel-comparar" class="painel" role="tabpanel" aria-labelledby="aba-comparar" hidden>
+      <div class="entrada entrada--dupla">
+        <label class="soltar" data-alvo="a">
+          <input class="soltar__input" type="file" accept=".xml,text/xml,application/xml">
+          <span class="soltar__etiqueta">Nota A · antes</span>
+          <span class="soltar__titulo">Arraste o primeiro XML</span>
+          <span class="soltar__dica">ou clique para escolher</span>
+          <span class="soltar__arquivo" aria-live="polite"></span>
+        </label>
+        <label class="soltar" data-alvo="b">
+          <input class="soltar__input" type="file" accept=".xml,text/xml,application/xml">
+          <span class="soltar__etiqueta">Nota B · depois</span>
+          <span class="soltar__titulo">Arraste o segundo XML</span>
+          <span class="soltar__dica">ou clique para escolher</span>
+          <span class="soltar__arquivo" aria-live="polite"></span>
+        </label>
+      </div>
+      <div class="acoes">
+        <button class="botao botao--secundario" type="button" id="exemplo-comparar">Ver com exemplo</button>
+      </div>
+      <div class="erro" role="alert" id="erro-comparar"></div>
+      <div id="resultado-comparar"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>
+      Os arquivos são lidos com <code>DOMParser</code> no próprio navegador e somem quando você fecha a aba.
+      A página não valida assinatura digital nem o schema XSD: serve para leitura e conferência, não substitui a consulta na SEFAZ.
+    </p>
+    <p>Código aberto sob licença MIT · Pedro Francisco Alves Neto</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
